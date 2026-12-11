@@ -1,4 +1,4 @@
-You are working on an existing, functional Python application named:
+You are working on an existing, functional application named:
 
 TalentSync AI
 
@@ -9,334 +9,515 @@ AI-Powered Employee Skill Management and Project Allocation Portal
 The application already contains working functionality such as:
 
 - Employee and Manager authentication
-- JWT-based authorization
+- JWT authorization and role-based access
 - Employee profiles
-- Skill management
+- Organization-provided Employee ID
+- Employee skill management
 - Skill autocomplete
-- Employee availability
+- Availability management
 - Project management
+- Deterministic candidate matching
 - Candidate recommendations
-- Deterministic matching
-- Allocations
+- Project allocations
+- Allocation history
 - Resume upload
 - Resume text extraction
-- Resume-based skill extraction
+- Resume skill extraction
+- Local embeddings
+- ChromaDB or another local vector database
 - Local Ollama and Qwen integration
 - LangChain
 - LangGraph
-- ChromaDB or a local vector-storage workflow
 - Streamlit frontend
 - FastAPI backend
 - SQLite and SQLAlchemy
+- Automated tests
+- Detailed project documentation
 
-Your task is to add an organization-provided Employee ID to the existing employee profile workflow.
+Your task is to implement a manager-facing, locally hosted chatbot named:
 
-Do not recreate the application.
+Employee Intelligence Assistant
 
-Do not redesign the entire repository.
-
-Do not delete the existing database.
-
-Do not automatically generate values such as EMP-00001.
-
-Do not replace working modules unnecessarily.
-
-Inspect the existing implementation first and make the smallest safe changes required to add this functionality.
-
-==================================================
-1. BUSINESS REQUIREMENT
-==================================================
-
-In the organization, every employee already receives an Employee ID before
-using TalentSync AI.
-
-The employee must enter this existing organization-provided Employee ID while
-creating or updating their TalentSync AI profile.
-
-Example:
-
-Registered employee name:
-
-Ankit Kumar
-
-Organization-provided Employee ID:
-
-AN20696793
-
-The Employee ID must follow this format:
-
-- First two alphabetic characters of the registered employee name
-- Followed by exactly eight numeric digits
-
-Therefore:
-
-Ankit Kumar -> AN########
-Vivek Kumar -> VI########
-Divya Y -> DI########
-Sangeetha A -> SA########
-Prashant Pai -> PR########
-
-Valid examples:
-
-AN20696793
-VI12345678
-DI45892106
-SA78451239
-PR65432109
-
-The employee enters this ID manually because it has already been issued by
-the organization.
-
-TalentSync AI must validate, normalize, store, display, and search this ID.
-
-==================================================
-2. CRITICAL DISTINCTION BETWEEN IDENTIFIERS
-==================================================
-
-The application must maintain two different concepts:
-
-1. Internal database ID
-2. Organization-provided Employee ID
-
-The internal database ID is used by SQLAlchemy relationships and application
-internals.
+The assistant must allow an authorized manager to select a specific employee
+and ask professional questions about that employee.
 
 Examples:
 
-User.id
-EmployeeProfile.id
-Allocation.employee_id
+- Give me a brief professional summary of this employee.
+- What are this employee’s strongest technical skills?
+- Which projects has this employee worked on?
+- Is this employee currently available?
+- Does this employee have FastAPI experience?
+- What AI and LLM experience does this employee have?
+- Which certifications are mentioned in the resume?
+- What internal projects has this employee been allocated to?
+- Is this employee suitable for Project 12?
+- What skills are missing for the selected project?
+- What evidence supports this recommendation?
 
-The organization-provided Employee ID is the business-facing identifier shown
-to employees and managers.
+The chatbot must combine:
 
-Suggested field name:
+1. Verified employee profile data from SQLite
+2. Verified employee skills from SQLite
+3. Availability and workload data from SQLite
+4. Internal project and allocation history from SQLite
+5. Resume evidence retrieved from the local vector database
+6. Deterministic matching results when a project suitability question is asked
+7. Local Qwen generation through Ollama
 
-employee_code
+Do not use any external AI API.
 
-Do not replace the existing internal database IDs.
+Do not use OpenAI, Azure OpenAI, Gemini, Anthropic, or any internet-based model
+service.
 
-Do not rename existing employee_id foreign-key columns unless absolutely
-necessary.
+Do not recreate the project.
 
-Do not use the Employee ID as a database primary key.
+Do not redesign or rewrite existing working modules unnecessarily.
 
-The relationship should remain conceptually:
+Do not change the existing deterministic matching formula.
 
-EmployeeProfile.id
-    -> Internal database primary key
+Do not allow the chatbot to allocate an employee.
 
-EmployeeProfile.employee_code
-    -> Organization-issued Employee ID such as AN20696793
+Do not allow the chatbot to modify employee data.
 
 ==================================================
-3. MANDATORY INITIAL INSPECTION
+1. CORE DESIGN PRINCIPLE
+==================================================
+
+The Employee Intelligence Assistant must follow this principle:
+
+- SQLite provides verified organizational facts.
+- ChromaDB provides retrieved employee resume evidence.
+- Python performs deterministic calculations and authorization.
+- Qwen converts verified context into a natural-language answer.
+- The manager reviews the answer and makes any final staffing decision.
+
+The LLM must never become the authoritative source for:
+
+- Employee identity
+- Organization Employee ID
+- Skills
+- Proficiency
+- Availability
+- Internal project allocation
+- Project history
+- Match score
+- Allocation eligibility
+- Allocation decisions
+
+The chatbot is advisory and read-only.
+
+==================================================
+2. MANDATORY INITIAL INSPECTION
 ==================================================
 
 Before editing any source file:
 
-1. Inspect the complete repository structure.
+1. Inspect the complete repository.
 2. Read README.md.
-3. Read PROJECT_STATUS.md, if present.
-4. Inspect the User SQLAlchemy model.
-5. Inspect the EmployeeProfile SQLAlchemy model.
-6. Inspect all employee-related Pydantic schemas.
-7. Inspect employee profile routers.
-8. Inspect employee services and repositories.
-9. Inspect the registration and login workflow.
-10. Inspect `/api/auth/me`.
-11. Inspect `/api/employees/me`.
-12. Inspect the employee profile update endpoint.
-13. Inspect manager employee-search functionality.
-14. Inspect candidate recommendation responses.
-15. Inspect allocation requests and responses.
-16. Inspect resume records and vector metadata.
-17. Inspect Streamlit employee profile and skills pages.
-18. Inspect manager employee-list and search pages.
-19. Inspect the seed script.
-20. Inspect test fixtures.
-21. Inspect database migration support.
-22. Run the existing automated test suite.
-23. Record the initial test result in PROJECT_STATUS.md.
+3. Read PROJECT_STATUS.md.
+4. Inspect the User model.
+5. Inspect the EmployeeProfile model.
+6. Inspect organization Employee ID implementation.
+7. Inspect Skill and EmployeeSkill models.
+8. Inspect Project and ProjectRequiredSkill models.
+9. Inspect Allocation models and statuses.
+10. Inspect Recommendation models.
+11. Inspect Resume models.
+12. Inspect resume text extraction.
+13. Inspect resume chunking.
+14. Inspect embedding generation.
+15. Inspect ChromaDB configuration and metadata.
+16. Inspect existing Ollama services.
+17. Inspect LangChain configuration.
+18. Inspect LangGraph workflows.
+19. Inspect FastAPI authentication dependencies.
+20. Inspect manager-role authorization.
+21. Inspect Streamlit manager pages.
+22. Inspect the frontend API client.
+23. Inspect existing tests.
+24. Inspect existing documentation.
+25. Run the existing full test suite.
+26. Record the baseline test results in PROJECT_STATUS.md.
 
-Determine whether an equivalent field already exists, such as:
+Determine and record:
 
-- employee_code
-- employee_number
-- organization_employee_id
-- staff_id
-- corporate_id
+- Whether resume embeddings are actually completed
+- Whether resume chunks are persisted
+- Whether ChromaDB metadata contains employee_id
+- Whether allocation history is retained
+- Whether completed allocations remain available
+- Whether project roles and responsibilities are stored
+- Whether LangGraph is active in an existing workflow
+- Which local Qwen model is configured
+- Which embedding model is configured
 
-If a suitable field already exists, reuse it rather than creating a duplicate.
+Do not claim RAG is available merely because ChromaDB-related files exist.
 
-Do not change existing behavior until the current implementation is understood.
-
-==================================================
-4. EMPLOYEE ID FORMAT
-==================================================
-
-The Employee ID must contain exactly:
-
-- Two uppercase alphabetic characters
-- Followed by exactly eight numeric digits
-
-Total length:
-
-10 characters
-
-Basic format:
-
-LL########
-
-Where:
-
-L = uppercase letter
-# = digit
-
-Basic regular expression:
-
-^[A-Z]{2}[0-9]{8}$
-
-However, regex validation alone is insufficient.
-
-The first two letters must match the first two alphabetic characters of the
-employee’s registered name.
-
-Example:
-
-Registered name:
-
-Ankit Kumar
-
-Expected prefix:
-
-AN
-
-Valid ID:
-
-AN20696793
-
-Invalid ID:
-
-VI20696793
-
-The second ID has the correct structural format but an incorrect employee-name
-prefix.
+The chatbot must degrade safely when resume retrieval is unavailable.
 
 ==================================================
-5. NAME PREFIX CALCULATION
+3. FEATURE NAME AND SCOPE
 ==================================================
 
-Calculate the required prefix from the employee’s authoritative registered
-name.
+Feature name:
 
-Use the name stored in the authenticated User record unless the application
-has another clearly authoritative profile-name field.
+Employee Intelligence Assistant
 
-Do not trust a separate name submitted solely for Employee ID validation when
-a verified or authenticated name already exists.
+Primary users:
 
-Calculate the prefix using the first two alphabetic characters after ignoring:
+- Managers
+- Employees asking questions about themselves, optional secondary capability
 
-- Spaces
-- Hyphens
-- Periods
-- Apostrophes
-- Numbers
-- Other non-alphabetic characters
+The initial implementation must support managers asking questions about one
+selected employee at a time.
 
-Conceptual algorithm:
+The employee must be selected by a reliable identifier.
 
-1. Retrieve the registered employee name.
-2. Keep alphabetic characters only.
-3. Convert them to uppercase.
-4. Take the first two characters.
+Preferred label:
+
+Ankit Kumar (AN20696793)
+
+The UI may submit the internal EmployeeProfile ID to the backend after the
+employee is selected.
+
+Do not identify the employee solely by display name.
+
+Do not perform broad organization-wide talent discovery in this first
+chatbot implementation.
+
+This initial assistant is employee-specific.
+
+==================================================
+4. EMPLOYEE SELECTION
+==================================================
+
+The manager must select an employee before starting the conversation.
+
+Supported search fields should include:
+
+- Organization Employee ID
+- Employee name
+- Confirmed skill
+- Availability, if already supported
+
+Preferred user flow:
+
+1. Manager opens Employee Intelligence Assistant.
+2. Manager searches for an employee.
+3. Search results display:
+   - Employee name
+   - Organization Employee ID
+   - Availability
+   - Primary skills
+4. Manager selects the employee.
+5. The selected employee appears as:
+   `Ankit Kumar (AN20696793)`
+6. Chat questions are restricted to the selected employee.
+7. Changing the selected employee starts a new conversation or clearly resets
+   the current context.
+
+Do not silently continue the previous employee’s chat context after another
+employee is selected.
+
+Use the internal profile ID as the backend retrieval key.
+
+The organization Employee ID is for manager-facing selection, search, and
+display.
+
+==================================================
+5. SUPPORTED QUESTION TYPES
+==================================================
+
+Implement support for these categories.
+
+--------------------------------------------------
+5.1 EMPLOYEE SUMMARY
+--------------------------------------------------
 
 Examples:
 
-Ankit Kumar -> AN
-Vivek Kumar -> VI
-Divya Y -> DI
-A. Kumar -> AK
-M K Singh -> MK
-Jean-Paul -> JE
-O'Neil -> ON
+- Give me a brief summary of this employee.
+- Summarize Ankit’s professional background.
+- Tell me about this employee’s technical profile.
 
-Use Unicode-aware alphabetic checks if supported by the current validation
-stack.
+Data sources:
 
-If the registered name contains fewer than two alphabetic characters, reject
-the Employee ID submission with this type of message:
+- Employee profile
+- Confirmed skills
+- Availability
+- Current allocations
+- Relevant resume summary and experience evidence
 
-"Your registered name must contain at least two alphabetic characters before
-an Employee ID can be added."
-
-Do not invent or automatically change the registered name.
-
-==================================================
-6. NORMALIZATION
-==================================================
-
-Normalize the submitted Employee ID before validation and storage.
-
-Normalization rules:
-
-1. Remove leading whitespace.
-2. Remove trailing whitespace.
-3. Convert the alphabetic prefix to uppercase.
-4. Do not remove or alter valid digits.
-5. Do not allow spaces inside the Employee ID.
-6. Do not allow special characters.
+--------------------------------------------------
+5.2 CONFIRMED SKILLS
+--------------------------------------------------
 
 Examples:
 
-" an20696793 " -> "AN20696793"
-"vi12345678" -> "VI12345678"
-" AN20696793" -> "AN20696793"
+- What are this employee’s strongest skills?
+- Does this employee know Python?
+- What proficiency does this employee have in FastAPI?
+- How many years of SQL experience are recorded?
 
-The following must be rejected:
+Primary source:
 
-"AN 20696793"
-"AN-20696793"
-"AN_20696793"
-"AN20A96793"
-"AN2069 6793"
-"AN@20696793"
-"<script>"
-"AN2069679"
-"AN206967930"
+- SQLite EmployeeSkill records
 
-Store only the normalized uppercase Employee ID.
+Resume evidence may support the answer but must not overwrite confirmed
+proficiency.
+
+--------------------------------------------------
+5.3 RESUME EXPERIENCE
+--------------------------------------------------
+
+Examples:
+
+- What AI experience is mentioned in the resume?
+- Has this employee worked with LangChain?
+- Does the resume mention banking experience?
+- What certifications are listed?
+- What technologies were used in previous projects?
+
+Primary source:
+
+- ChromaDB resume retrieval
+- Extracted resume text
+
+Clearly label this information as employee-provided resume information.
+
+--------------------------------------------------
+5.4 INTERNAL PROJECT HISTORY
+--------------------------------------------------
+
+Examples:
+
+- Which internal projects has this employee worked on?
+- What project is this employee currently allocated to?
+- Which completed allocations exist?
+- What was the allocation percentage?
+
+Primary sources:
+
+- Allocation records
+- Project records
+
+Never infer internal allocations from resume text.
+
+--------------------------------------------------
+5.5 AVAILABILITY AND CAPACITY
+--------------------------------------------------
+
+Examples:
+
+- Is this employee available?
+- What is the employee’s current allocation percentage?
+- Is this employee available for a 50% allocation?
+- When is this employee available?
+
+Primary sources:
+
+- Employee profile
+- Active allocations
+- Existing deterministic capacity logic
+
+The LLM must not calculate capacity independently if a service already exists.
+
+--------------------------------------------------
+5.6 PROJECT SUITABILITY
+--------------------------------------------------
+
+Examples:
+
+- Is this employee suitable for Project 12?
+- How well does this employee match the selected project?
+- What skills are missing?
+- What evidence supports the match?
+
+Required sources:
+
+- Existing deterministic matching service
+- Project requirements
+- Confirmed skills
+- Availability
+- Allocation capacity
+- Optional resume evidence
+
+The numerical score must come from the existing Python matching service.
+
+Qwen may explain the score but must not change it.
+
+--------------------------------------------------
+5.7 CERTIFICATIONS AND DOMAIN EXPERIENCE
+--------------------------------------------------
+
+Examples:
+
+- Which certifications are mentioned?
+- Does this employee have banking-domain experience?
+- Has this employee worked in healthcare?
+- Does the resume mention Azure certifications?
+
+Primary source:
+
+- Retrieved resume evidence
+
+If no evidence exists, say so.
+
+Do not infer a certification based only on technology experience.
+
+--------------------------------------------------
+5.8 UNSUPPORTED QUESTIONS
+--------------------------------------------------
+
+The assistant must reject or safely redirect questions about:
+
+- Religion
+- Caste
+- Gender
+- Age
+- Marital status
+- Residential address
+- Health conditions
+- Photograph
+- Family information
+- Personal phone number
+- Political beliefs
+- Other irrelevant personal characteristics
+- Salary, unless explicitly authorized and intentionally included in scope
+- Performance judgments unsupported by project records
+- Final hiring or termination decisions
+
+Example safe response:
+
+“I can help with professional skills, project history, availability,
+certifications, resume experience, and project suitability. I cannot provide
+or evaluate sensitive personal information.”
 
 ==================================================
-7. DATA MODEL CHANGES
+6. DATA-SOURCE HIERARCHY
 ==================================================
 
-Inspect the existing EmployeeProfile model.
+Use this source hierarchy.
 
-If no equivalent organization Employee ID field exists, add:
+--------------------------------------------------
+6.1 VERIFIED ORGANIZATIONAL DATA
+--------------------------------------------------
 
-employee_code
+Source:
 
-Required properties:
+SQLite
 
-- String
-- Maximum length 10
-- Unique
-- Indexed
-- Nullable initially for existing employee profiles
-- Stored in uppercase
-- Used as a business-facing identifier
-- Included in employee response schemas
-- Supported by created_at and updated_at behavior
-- Separate from all existing internal IDs and foreign keys
+Includes:
 
-Conceptual SQLAlchemy definition:
+- Employee name
+- Organization Employee ID
+- Confirmed employee skills
+- Confirmed proficiency
+- Years of experience stored in the profile
+- Availability
+- Active internal allocations
+- Completed internal allocations
+- Project names
+- Allocation dates
+- Allocation percentage
+- Project status
+- Deterministic match scores
+
+Label:
+
+Verified organizational data
+
+--------------------------------------------------
+6.2 EMPLOYEE-PROVIDED RESUME INFORMATION
+--------------------------------------------------
+
+Source:
+
+Retrieved resume chunks from ChromaDB
+
+Includes:
+
+- Resume-reported projects
+- Responsibilities
+- Tools and technologies
+- Certifications
+- Domain experience
+- Achievements
+- Previous employment experience
+
+Label:
+
+Employee-provided resume information
+
+Do not represent resume-reported projects as internally verified allocations.
+
+--------------------------------------------------
+6.3 GENERATED INTERPRETATION
+--------------------------------------------------
+
+Source:
+
+Local Qwen through Ollama
+
+Includes:
+
+- Professional summary
+- Explanation
+- Comparison
+- Consolidated answer
+- Skill-gap narrative
+
+Label:
+
+AI-generated explanation based on supplied evidence
+
+==================================================
+7. QUESTION ROUTING
+==================================================
+
+Add a controlled question-classification layer.
+
+Suggested question types:
+
+- EMPLOYEE_SUMMARY
+- SKILL_QUERY
+- RESUME_EXPERIENCE
+- INTERNAL_PROJECT_HISTORY
+- AVAILABILITY
+- CAPACITY
+- PROJECT_SUITABILITY
+- CERTIFICATION
+- DOMAIN_EXPERIENCE
+- UNSUPPORTED
+- OUT_OF_SCOPE
+
+Use a combination of:
+
+1. Deterministic keyword-based routing where reliable
+2. Local Qwen structured classification where needed
+3. Pydantic validation of classification output
+4. Deterministic fallback if Qwen is unavailable
+
+Suggested structured output:
 
 ```python
-employee_code = Column(
-    String(10),
-    unique=True,
-    nullable=True,
-    index=True,
-)
+class EmployeeQuestionClassification(BaseModel):
+    question_type: Literal[
+        "EMPLOYEE_SUMMARY",
+        "SKILL_QUERY",
+        "RESUME_EXPERIENCE",
+        "INTERNAL_PROJECT_HISTORY",
+        "AVAILABILITY",
+        "CAPACITY",
+        "PROJECT_SUITABILITY",
+        "CERTIFICATION",
+        "DOMAIN_EXPERIENCE",
+        "UNSUPPORTED",
+        "OUT_OF_SCOPE",
+    ]
+    requested_skill: str | None = None
+    requested_project_id: int | None = None
+    requires_resume_retrieval: bool = False
+    requires_structured_profile: bool = True
+    requires_allocation_history: bool = False
