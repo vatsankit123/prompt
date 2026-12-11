@@ -1,6 +1,4 @@
-You are a senior technical writer, business analyst, solution architect, Python engineer, and AI application documentation specialist.
-
-You are working inside an existing, functional hackathon project named:
+You are working on an existing, functional Python application named:
 
 TalentSync AI
 
@@ -8,500 +6,337 @@ Full title:
 
 AI-Powered Employee Skill Management and Project Allocation Portal
 
-Your task is to inspect the complete existing repository and generate professional, detailed, accurate project documentation based on what has actually been implemented.
+The application already contains working functionality such as:
 
-This documentation should be suitable for:
+- Employee and Manager authentication
+- JWT-based authorization
+- Employee profiles
+- Skill management
+- Skill autocomplete
+- Employee availability
+- Project management
+- Candidate recommendations
+- Deterministic matching
+- Allocations
+- Resume upload
+- Resume text extraction
+- Resume-based skill extraction
+- Local Ollama and Qwen integration
+- LangChain
+- LangGraph
+- ChromaDB or a local vector-storage workflow
+- Streamlit frontend
+- FastAPI backend
+- SQLite and SQLAlchemy
 
-- Hackathon submission
-- Technical evaluation
-- Project presentation
-- Architecture review
-- Demonstration preparation
-- Future developer onboarding
-- Viva or project explanation
-- Portfolio reference
-
-IMPORTANT:
+Your task is to add an organization-provided Employee ID to the existing employee profile workflow.
 
 Do not recreate the application.
 
-Do not modify working application functionality unless a very small documentation-related correction is necessary.
+Do not redesign the entire repository.
 
-Do not generate documentation only from assumptions or the original prompt.
+Do not delete the existing database.
 
-The actual source code, database models, APIs, frontend pages, tests, configuration, and current application behavior are the source of truth.
+Do not automatically generate values such as EMP-00001.
 
-==================================================
-1. MANDATORY FIRST STEP: INSPECT THE PROJECT
-==================================================
+Do not replace working modules unnecessarily.
 
-Before writing any documentation, inspect the complete repository.
-
-Read and inspect:
-
-1. Existing README.md
-2. PROJECT_STATUS.md, if present
-3. requirements.txt or pyproject.toml
-4. .env.example
-5. .gitignore
-6. FastAPI application entry point
-7. Configuration module
-8. Database configuration
-9. All SQLAlchemy models
-10. All Pydantic schemas
-11. All API routers
-12. All service-layer files
-13. All repository-layer files
-14. Authentication and authorization implementation
-15. Security utilities
-16. Deterministic matching implementation
-17. Allocation validation
-18. Ollama integration
-19. LangChain integration
-20. LangGraph implementation
-21. Resume upload functionality
-22. Resume text extraction
-23. Resume skill extraction
-24. Embedding implementation
-25. ChromaDB or any vector database integration
-26. Streamlit frontend pages
-27. API client implementation
-28. All automated tests
-29. Seed-data scripts
-30. Database initialization or migration scripts
-31. Existing architecture or diagram files
-32. Existing screenshots, if available
-33. Git history or recent diff, if useful
-34. Any known limitations recorded in the project
-
-Run safe inspection commands where available.
-
-Also run the existing test suite before documenting the final test status.
-
-Do not report a feature as implemented merely because:
-
-- It appears in the original implementation prompt
-- A file with a relevant name exists
-- It is mentioned in README.md
-- A placeholder function exists
-- A test is skipped
-- The UI displays an option that is not connected to the backend
-
-Confirm actual implementation through the source code and, where practical, tests.
+Inspect the existing implementation first and make the smallest safe changes required to add this functionality.
 
 ==================================================
-2. DOCUMENTATION ACCURACY RULES
+1. BUSINESS REQUIREMENT
 ==================================================
 
-Use the following status classification throughout the documentation:
+In the organization, every employee already receives an Employee ID before
+using TalentSync AI.
 
-- IMPLEMENTED AND VERIFIED
-- IMPLEMENTED BUT NOT FULLY VERIFIED
-- PARTIALLY IMPLEMENTED
-- CONFIGURATION-DEPENDENT
-- PLANNED OR FUTURE ENHANCEMENT
-- NOT IMPLEMENTED
-
-Examples:
-
-- If deterministic matching exists and tests pass, mark it as IMPLEMENTED AND VERIFIED.
-- If Qwen integration exists but Ollama is unavailable during documentation, mark it as CONFIGURATION-DEPENDENT.
-- If resume text extraction works but embeddings are skipped, document the exact status.
-- If ChromaDB code exists but persistence is not verified, do not claim that RAG is fully working.
-- If LangGraph is imported but no graph is executed in the real workflow, mark it as PARTIALLY IMPLEMENTED.
-- If autocomplete exists only on one page, specify exactly where it works.
-- If resume skills are extracted but require employee confirmation, document that workflow accurately.
-- If there is a fallback when Ollama is unavailable, document both normal and fallback behavior.
-
-Never fabricate:
-
-- Test counts
-- API endpoints
-- Database fields
-- Model names
-- Response times
-- Screenshots
-- User credentials
-- Architecture components
-- RAG capabilities
-- Embedding completion
-- LangGraph workflows
-- Deployment status
-- Security guarantees
-
-If information cannot be verified, write:
-
-“Not verified from the current repository.”
-
-==================================================
-3. REQUIRED DOCUMENTATION OUTPUTS
-==================================================
-
-Generate the following documentation files inside a new folder:
-
-docs/
-
-Required files:
-
-1. docs/01_Project_Overview.md
-2. docs/02_Software_Requirements_Specification.md
-3. docs/03_System_Architecture.md
-4. docs/04_Database_Design.md
-5. docs/05_API_Documentation.md
-6. docs/06_AI_LLM_Architecture.md
-7. docs/07_Matching_Algorithm.md
-8. docs/08_Resume_Processing_and_RAG.md
-9. docs/09_Security_and_Authorization.md
-10. docs/10_User_Guide.md
-11. docs/11_Installation_and_Deployment.md
-12. docs/12_Testing_and_Quality_Report.md
-13. docs/13_Project_Demo_Guide.md
-14. docs/14_Limitations_and_Future_Scope.md
-15. docs/15_Traceability_Matrix.md
-16. docs/16_Viva_Questions_and_Answers.md
-17. docs/17_Project_Report.md
-18. docs/18_Hackathon_Submission_Summary.md
-19. docs/19_Technology_Decision_Record.md
-20. docs/20_Glossary.md
-
-Also update:
-
-- README.md
-- PROJECT_STATUS.md
-
-If appropriate tooling is already available in the repository, also generate:
-
-- TalentSync_AI_Project_Documentation.docx
-- TalentSync_AI_Project_Documentation.pdf
-
-However:
-
-- Markdown documentation is mandatory.
-- DOCX and PDF are optional only if they can be generated reliably.
-- Do not install large or risky dependencies solely to create DOCX or PDF.
-- Do not claim DOCX or PDF was produced unless the file exists and opens successfully.
-
-==================================================
-4. PROJECT OVERVIEW DOCUMENT
-==================================================
-
-Create:
-
-docs/01_Project_Overview.md
-
-Include:
-
-1. Project title
-2. Project name
-3. Executive summary
-4. Business problem
-5. Proposed solution
-6. Target users
-7. Employee role
-8. Manager role
-9. Main business value
-10. Primary features
-11. AI-powered features
-12. Local AI approach
-13. Key differentiators
-14. Project scope
-15. Out-of-scope functionality
-16. Current implementation status
-17. Final project workflow
-18. Important design principle
-19. High-level technology stack
-20. Key outcomes
-
-Use this core design principle if it accurately matches the code:
-
-“Python calculates the match score, Qwen explains the recommendation, and the manager makes the final allocation decision.”
-
-Clearly explain that the final allocation remains human-controlled.
-
-==================================================
-5. SOFTWARE REQUIREMENTS SPECIFICATION
-==================================================
-
-Create:
-
-docs/02_Software_Requirements_Specification.md
-
-Use a professional SRS structure.
-
-Include:
-
-1. Introduction
-2. Purpose
-3. Scope
-4. Definitions and abbreviations
-5. Product perspective
-6. Product functions
-7. User classes
-8. Operating environment
-9. Design constraints
-10. Assumptions
-11. Dependencies
-12. Functional requirements
-13. Non-functional requirements
-14. Data requirements
-15. Security requirements
-16. AI requirements
-17. Resume-processing requirements
-18. Error-handling requirements
-19. Audit requirements
-20. Acceptance criteria
-
-Assign requirement identifiers.
+The employee must enter this existing organization-provided Employee ID while
+creating or updating their TalentSync AI profile.
 
 Example:
 
-FR-AUTH-001: User Registration  
-FR-AUTH-002: User Login  
-FR-EMP-001: Employee Profile Management  
-FR-SKILL-001: Add Employee Skill  
-FR-SKILL-002: Skill Autocomplete  
-FR-PROJ-001: Create Project  
-FR-MATCH-001: Generate Deterministic Match Score  
-FR-AI-001: Extract Project Requirements  
-FR-AI-002: Explain Candidate Recommendation  
-FR-RESUME-001: Upload Resume  
-FR-RESUME-002: Extract Resume Text  
-FR-RESUME-003: Suggest Skills from Resume  
-FR-RAG-001: Generate Resume Embeddings  
-FR-ALLOC-001: Allocate Employee  
-FR-ALLOC-002: Validate Allocation Capacity
+Registered employee name:
 
-For each requirement include:
+Ankit Kumar
 
-- Identifier
-- Title
-- Description
-- Actor
-- Preconditions
-- Main flow
-- Alternative flow
-- Validation
-- Expected result
-- Implementation status
+Organization-provided Employee ID:
 
-Document only requirements supported by the actual project or clearly mark them as future scope.
+AN20696793
 
-==================================================
-6. SYSTEM ARCHITECTURE DOCUMENT
-==================================================
+The Employee ID must follow this format:
 
-Create:
+- First two alphabetic characters of the registered employee name
+- Followed by exactly eight numeric digits
 
-docs/03_System_Architecture.md
+Therefore:
 
-Include:
+Ankit Kumar -> AN########
+Vivek Kumar -> VI########
+Divya Y -> DI########
+Sangeetha A -> SA########
+Prashant Pai -> PR########
 
-1. Architecture overview
-2. Architectural style
-3. Modular monolith justification
-4. Logical architecture
-5. Physical architecture
-6. Frontend layer
-7. API layer
-8. Service layer
-9. Repository layer
-10. Database layer
-11. AI integration layer
-12. LangGraph orchestration layer
-13. Resume-processing layer
-14. Vector-storage layer
-15. Authentication flow
-16. Recommendation flow
-17. Allocation flow
-18. Error and fallback handling
-19. Configuration management
-20. Scalability considerations
-21. Portability between systems
-22. Deployment architecture
-23. Architecture trade-offs
+Valid examples:
 
-Create Mermaid diagrams where accurate.
+AN20696793
+VI12345678
+DI45892106
+SA78451239
+PR65432109
 
-Required diagrams:
+The employee enters this ID manually because it has already been issued by
+the organization.
 
-### System context diagram
-
-Show:
-
-- Employee
-- Manager
-- Streamlit frontend
-- FastAPI backend
-- SQLite
-- Ollama
-- Qwen
-- ChromaDB, only if actually used
-
-### Component diagram
-
-Show:
-
-- Routers
-- Services
-- Repositories
-- Database models
-- AI service
-- Matching service
-- Resume service
-- Streamlit API client
-
-### Authentication sequence diagram
-
-Show:
-
-- Login request
-- Credential validation
-- JWT creation
-- Token storage
-- `/api/auth/me`
-- Role-based dashboard
-
-### Recommendation sequence diagram
-
-Show:
-
-- Manager project input
-- Requirement extraction
-- Candidate retrieval
-- Deterministic scoring
-- Resume evidence retrieval, if available
-- AI explanation
-- Manager review
-- Allocation action
-
-### Resume-processing sequence diagram
-
-Show only implemented stages:
-
-- Upload
-- Validation
-- Text extraction
-- Skill detection
-- Employee review
-- Profile update
-- Embedding
-- Vector persistence
-
-If embeddings are not fully implemented, represent the conditional branch accurately.
-
-### LangGraph workflow diagram
-
-Only include nodes and branches actually implemented.
-
-Do not invent graph nodes based only on the original project prompt.
+TalentSync AI must validate, normalize, store, display, and search this ID.
 
 ==================================================
-7. DATABASE DESIGN DOCUMENT
+2. CRITICAL DISTINCTION BETWEEN IDENTIFIERS
 ==================================================
 
-Create:
+The application must maintain two different concepts:
 
-docs/04_Database_Design.md
+1. Internal database ID
+2. Organization-provided Employee ID
 
-Inspect the actual SQLAlchemy models.
+The internal database ID is used by SQLAlchemy relationships and application
+internals.
 
-Include:
+Examples:
 
-1. Database overview
-2. Database technology
-3. Entity descriptions
-4. Tables and columns
-5. Primary keys
-6. Foreign keys
-7. Relationships
-8. Unique constraints
-9. Indexes
-10. Enum values
-11. Cascading behavior
-12. Validation rules
-13. Audit timestamps
-14. Resume metadata
-15. Recommendation data
-16. Allocation rules
-17. Data lifecycle
-18. Database limitations
-19. Migration strategy
-20. Backup and reset considerations
+User.id
+EmployeeProfile.id
+Allocation.employee_id
 
-Create an accurate Mermaid ER diagram.
+The organization-provided Employee ID is the business-facing identifier shown
+to employees and managers.
 
-Possible entities may include:
+Suggested field name:
 
-- User
-- EmployeeProfile
-- Skill
-- EmployeeSkill
-- Project
-- ProjectRequiredSkill
-- Allocation
-- Recommendation
-- Resume
+employee_code
 
-Use only entities that exist in the repository.
+Do not replace the existing internal database IDs.
 
-For every table, create a data dictionary containing:
+Do not rename existing employee_id foreign-key columns unless absolutely
+necessary.
 
-| Column | Type | Nullable | Key | Default | Description |
+Do not use the Employee ID as a database primary key.
 
-Do not guess column types or constraints.
+The relationship should remain conceptually:
+
+EmployeeProfile.id
+    -> Internal database primary key
+
+EmployeeProfile.employee_code
+    -> Organization-issued Employee ID such as AN20696793
 
 ==================================================
-8. API DOCUMENTATION
+3. MANDATORY INITIAL INSPECTION
 ==================================================
 
-Create:
+Before editing any source file:
 
-docs/05_API_Documentation.md
+1. Inspect the complete repository structure.
+2. Read README.md.
+3. Read PROJECT_STATUS.md, if present.
+4. Inspect the User SQLAlchemy model.
+5. Inspect the EmployeeProfile SQLAlchemy model.
+6. Inspect all employee-related Pydantic schemas.
+7. Inspect employee profile routers.
+8. Inspect employee services and repositories.
+9. Inspect the registration and login workflow.
+10. Inspect `/api/auth/me`.
+11. Inspect `/api/employees/me`.
+12. Inspect the employee profile update endpoint.
+13. Inspect manager employee-search functionality.
+14. Inspect candidate recommendation responses.
+15. Inspect allocation requests and responses.
+16. Inspect resume records and vector metadata.
+17. Inspect Streamlit employee profile and skills pages.
+18. Inspect manager employee-list and search pages.
+19. Inspect the seed script.
+20. Inspect test fixtures.
+21. Inspect database migration support.
+22. Run the existing automated test suite.
+23. Record the initial test result in PROJECT_STATUS.md.
 
-Inspect every FastAPI router.
+Determine whether an equivalent field already exists, such as:
 
-For each endpoint include:
+- employee_code
+- employee_number
+- organization_employee_id
+- staff_id
+- corporate_id
 
-- HTTP method
-- URL
-- Purpose
-- Required role
-- Authentication requirement
-- Request body
-- Path parameters
-- Query parameters
-- Response model
-- Success status
-- Error responses
-- Example request
-- Example response
+If a suitable field already exists, reuse it rather than creating a duplicate.
 
-Organize endpoints by module:
+Do not change existing behavior until the current implementation is understood.
 
-1. Health
-2. Authentication
-3. Users
-4. Employee profiles
-5. Skills
-6. Skill autocomplete
-7. Projects
-8. Recommendations
-9. Allocations
-10. Resume upload
-11. Resume processing
-12. Resume skill confirmation
-13. Resume status
-14. Reprocessing or reindexing
+==================================================
+4. EMPLOYEE ID FORMAT
+==================================================
 
-Do not document endpoints that do not exist.
+The Employee ID must contain exactly:
 
-Mention the Swagger URL, usually:
+- Two uppercase alphabetic characters
+- Followed by exactly eight numeric digits
 
-http://127.0.0.1:8000/docs
+Total length:
 
-Only use this URL if it matches the current configuration.
+10 characters
 
-Include authentication examples:
+Basic format:
 
-```http
-Authorization: Bearer <JWT_TOKEN>
+LL########
+
+Where:
+
+L = uppercase letter
+# = digit
+
+Basic regular expression:
+
+^[A-Z]{2}[0-9]{8}$
+
+However, regex validation alone is insufficient.
+
+The first two letters must match the first two alphabetic characters of the
+employee’s registered name.
+
+Example:
+
+Registered name:
+
+Ankit Kumar
+
+Expected prefix:
+
+AN
+
+Valid ID:
+
+AN20696793
+
+Invalid ID:
+
+VI20696793
+
+The second ID has the correct structural format but an incorrect employee-name
+prefix.
+
+==================================================
+5. NAME PREFIX CALCULATION
+==================================================
+
+Calculate the required prefix from the employee’s authoritative registered
+name.
+
+Use the name stored in the authenticated User record unless the application
+has another clearly authoritative profile-name field.
+
+Do not trust a separate name submitted solely for Employee ID validation when
+a verified or authenticated name already exists.
+
+Calculate the prefix using the first two alphabetic characters after ignoring:
+
+- Spaces
+- Hyphens
+- Periods
+- Apostrophes
+- Numbers
+- Other non-alphabetic characters
+
+Conceptual algorithm:
+
+1. Retrieve the registered employee name.
+2. Keep alphabetic characters only.
+3. Convert them to uppercase.
+4. Take the first two characters.
+
+Examples:
+
+Ankit Kumar -> AN
+Vivek Kumar -> VI
+Divya Y -> DI
+A. Kumar -> AK
+M K Singh -> MK
+Jean-Paul -> JE
+O'Neil -> ON
+
+Use Unicode-aware alphabetic checks if supported by the current validation
+stack.
+
+If the registered name contains fewer than two alphabetic characters, reject
+the Employee ID submission with this type of message:
+
+"Your registered name must contain at least two alphabetic characters before
+an Employee ID can be added."
+
+Do not invent or automatically change the registered name.
+
+==================================================
+6. NORMALIZATION
+==================================================
+
+Normalize the submitted Employee ID before validation and storage.
+
+Normalization rules:
+
+1. Remove leading whitespace.
+2. Remove trailing whitespace.
+3. Convert the alphabetic prefix to uppercase.
+4. Do not remove or alter valid digits.
+5. Do not allow spaces inside the Employee ID.
+6. Do not allow special characters.
+
+Examples:
+
+" an20696793 " -> "AN20696793"
+"vi12345678" -> "VI12345678"
+" AN20696793" -> "AN20696793"
+
+The following must be rejected:
+
+"AN 20696793"
+"AN-20696793"
+"AN_20696793"
+"AN20A96793"
+"AN2069 6793"
+"AN@20696793"
+"<script>"
+"AN2069679"
+"AN206967930"
+
+Store only the normalized uppercase Employee ID.
+
+==================================================
+7. DATA MODEL CHANGES
+==================================================
+
+Inspect the existing EmployeeProfile model.
+
+If no equivalent organization Employee ID field exists, add:
+
+employee_code
+
+Required properties:
+
+- String
+- Maximum length 10
+- Unique
+- Indexed
+- Nullable initially for existing employee profiles
+- Stored in uppercase
+- Used as a business-facing identifier
+- Included in employee response schemas
+- Supported by created_at and updated_at behavior
+- Separate from all existing internal IDs and foreign keys
+
+Conceptual SQLAlchemy definition:
+
+```python
+employee_code = Column(
+    String(10),
+    unique=True,
+    nullable=True,
+    index=True,
+)
