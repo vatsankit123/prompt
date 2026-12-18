@@ -1,1 +1,1 @@
-AI Application Engineer at Wipro with hands-on experience in Python, Java, Generative AI, Agentic AI, and RAG-based applications. Familiar with LangChain, LangGraph, AI workflow automation, and agent orchestration. Experienced in building AI-powered applications using FastAPI, Spring Boot, and modern AI development frameworks. Currently expanding my knowledge of AWS and cloud-based AI solutions.
+AI Application Engineer @ Wipro | Generative AI | Agentic AI | LangChain | LangGraph | RAG | AI Automation & Orchestration | Python
